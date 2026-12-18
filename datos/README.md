@@ -10,3 +10,11 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `python liga.py`
+
+## Tabla de posiciones (implementado)
+
+- Consulta SQL: `sql/posiciones.sql` (columnas `equipo, pj, pg, pe, pp, gf, gc, dg, pts`, excluye partidos con `goles_local` o `goles_visitante` en `NULL` y ordena por `pts DESC, dg DESC, gf DESC, equipo ASC`).
+- Python: `posiciones(base)` en `liga.py` delega en `consultar(base, "posiciones")`; `py liga.py` imprime los goles por fecha y la tabla debajo.
+- Pruebas (dentro de `datos/`):
+  - Unitarias: `py -m pytest -m "not e2e"`
+  - E2E: `py -m pytest -m e2e`
